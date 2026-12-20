@@ -1,0 +1,276 @@
+{
+  "topic": "3 quick study habits that save 1 hour a day",
+  "dry_run": true,
+  "external_paid_apis_called": false,
+  "published": false,
+  "execution_order": [
+    "master_manager",
+    "research_agent",
+    "trend_agent",
+    "story_agent",
+    "character_agent",
+    "image_agent",
+    "voice_agent",
+    "video_agent",
+    "editor_agent",
+    "growth_agent",
+    "upload_agent"
+  ],
+  "agents": {
+    "master_manager": {
+      "topic_understood": "A short, practical video about making study time more efficient; one hour saved is an aspirational outcome, not a guarantee.",
+      "pipeline_order": [
+        "research_agent",
+        "trend_agent",
+        "story_agent",
+        "character_agent",
+        "image_agent",
+        "voice_agent",
+        "video_agent",
+        "editor_agent",
+        "growth_agent",
+        "upload_agent"
+      ],
+      "human_approval_required_before_publish": true
+    },
+    "research_agent": {
+      "facts": [
+        "Active recall (trying to retrieve information from memory) is generally more effective for learning than passive rereading.",
+        "Spacing study sessions over time supports longer-term retention.",
+        "Reducing interruptions and deciding what to study before a session can protect focused study time."
+      ],
+      "audience_pain_points": [
+        "Study sessions stretch out without a clear plan.",
+        "Rereading feels productive but is difficult to measure.",
+        "Phone notifications and multitasking interrupt concentration."
+      ],
+      "key_takeaways": [
+        "Start with a short, specific plan.",
+        "Use closed-book recall, then check gaps.",
+        "Review material in brief spaced sessions and silence distractions."
+      ],
+      "claim_caveat": "The habits may help reclaim time, but saving exactly one hour depends on the person and their workload."
+    },
+    "trend_agent": {
+      "viral_hooks": [
+        "Studying for hours? Try these three swaps to make your study time count.",
+        "Stop rereading your notes—use this 10-minute study reset instead.",
+        "Want to get your evening back? Start with these three study habits."
+      ],
+      "current_angles": [
+        "Practical study reset with immediately actionable steps.",
+        "Study smarter, not longer, while avoiding a guaranteed-results claim.",
+        "Quick before-and-after routine for students with busy schedules."
+      ],
+      "format_suggestions": [
+        "Vertical short-form video, 35–45 seconds.",
+        "Fast numbered steps with large on-screen text.",
+        "Show each habit as a simple visual transformation."
+      ]
+    },
+    "story_agent": {
+      "duration_sec": 42,
+      "hook": "Studying for hours? Try these three habits to make your time count.",
+      "scenes": [
+        {
+          "scene": 1,
+          "duration_sec": 5,
+          "visual": "Student surrounded by open notes, checking the time.",
+          "narration": "Studying for hours? Try these three habits to make your time count."
+        },
+        {
+          "scene": 2,
+          "duration_sec": 10,
+          "visual": "Student writes three priorities and sets a focused timer; phone is placed out of reach.",
+          "narration": "First, pick three clear tasks. Set a focused timer and put your phone out of reach."
+        },
+        {
+          "scene": 3,
+          "duration_sec": 10,
+          "visual": "Student closes a notebook and answers a question from memory, then checks the notes.",
+          "narration": "Second, close your notes and recall what you know. Then check what you missed."
+        },
+        {
+          "scene": 4,
+          "duration_sec": 10,
+          "visual": "A simple calendar shows short review sessions on different days.",
+          "narration": "Third, review the same ideas in short sessions across the week—not all at once."
+        },
+        {
+          "scene": 5,
+          "duration_sec": 7,
+          "visual": "Student finishes a checklist and closes the laptop, relaxed.",
+          "narration": "Try the routine today and see what works for you. Save this for your next study session."
+        }
+      ],
+      "cta": "Save this for your next study session.",
+      "claim_caveat": "These habits can make study time more efficient; results and time saved vary."
+    },
+    "character_agent": {
+      "appearance": "Consistent young adult student, mid-20s, short dark curly hair, warm medium-brown skin, expressive eyes.",
+      "outfit": "Mustard-yellow sweatshirt and dark jeans in every scene.",
+      "lighting": "Soft natural daylight from the left, warm and consistent.",
+      "voice_style": "Friendly, clear, encouraging, conversational.",
+      "seed_note": "Keep the same student, facial features, hairstyle, outfit, desk, and warm daylight across all scenes; seed is a visual continuity note, not an actual generation seed."
+    },
+    "image_agent": {
+      "aspect_ratio": "9:16 vertical",
+      "scenes": [
+        {
+          "scene": 1,
+          "prompt": "Vertical 9:16, same student in mustard-yellow sweatshirt at a desk with open notes and a visible clock, mildly overwhelmed but relatable, warm natural daylight, clean composition with space above for title text."
+        },
+        {
+          "scene": 2,
+          "prompt": "Vertical 9:16, same student writing three priorities in a notebook, phone placed face-down out of reach, timer on desk, calm focused expression, consistent outfit and warm daylight."
+        },
+        {
+          "scene": 3,
+          "prompt": "Vertical 9:16, same student has closed notes and is writing answers from memory on a blank page, notes nearby for checking afterward, consistent appearance, outfit, desk, and daylight."
+        },
+        {
+          "scene": 4,
+          "prompt": "Vertical 9:16, same student reviewing a simple weekly calendar with short study blocks on separate days, uncluttered desk, consistent appearance and warm daylight."
+        },
+        {
+          "scene": 5,
+          "prompt": "Vertical 9:16, same student finishing a short checklist and closing a laptop with a relaxed smile, consistent appearance and outfit, warm daylight, clear space for a save-this CTA."
+        }
+      ]
+    },
+    "voice_agent": {
+      "script": "Studying for hours? Try these three habits to make your time count. First, pick three clear tasks. Set a focused timer and put your phone out of reach. Second, close your notes and recall what you know. Then check what you missed. Third, review the same ideas in short sessions across the week—not all at once. Try the routine today and see what works for you. Save this for your next study session.",
+      "tone": "Friendly, clear, encouraging, conversational.",
+      "pacing": "Approximately 135–145 words per minute, with brief pauses between numbered habits.",
+      "tts_settings": {
+        "language": "en",
+        "voice_character": "Warm, natural, youthful adult voice",
+        "speed": 1.0,
+        "emotion": "Encouraging",
+        "settings_are_suggestions_only": true
+      }
+    },
+    "video_agent": {
+      "duration_sec": 42,
+      "aspect_ratio": "9:16",
+      "character_lock": "Use the same student, mustard-yellow sweatshirt, desk, and soft left-side daylight in every clip.",
+      "clips": [
+        {
+          "scene": 1,
+          "duration_sec": 5,
+          "motion_prompt": "Subtle push-in as the student glances between notes and clock.",
+          "camera": "Medium shot, gentle push-in."
+        },
+        {
+          "scene": 2,
+          "duration_sec": 10,
+          "motion_prompt": "Overhead view of the three-item list, then a small pan to the phone set aside and timer starting.",
+          "camera": "Top-down close-up, slow pan."
+        },
+        {
+          "scene": 3,
+          "duration_sec": 10,
+          "motion_prompt": "Over-the-shoulder view as the student writes from memory, then briefly compares with notes.",
+          "camera": "Over-the-shoulder, gentle rack focus."
+        },
+        {
+          "scene": 4,
+          "duration_sec": 10,
+          "motion_prompt": "Slow tilt across separate short review blocks on the calendar as the student marks one complete.",
+          "camera": "Close-up, slow tilt."
+        },
+        {
+          "scene": 5,
+          "duration_sec": 7,
+          "motion_prompt": "Student checks off the final item, closes the laptop, and smiles; hold briefly for CTA.",
+          "camera": "Medium shot, subtle pull-back."
+        }
+      ]
+    },
+    "editor_agent": {
+      "aspect_ratio": "9:16",
+      "timeline": [
+        {
+          "scene": 1,
+          "start_sec": 0,
+          "end_sec": 5
+        },
+        {
+          "scene": 2,
+          "start_sec": 5,
+          "end_sec": 15
+        },
+        {
+          "scene": 3,
+          "start_sec": 15,
+          "end_sec": 25
+        },
+        {
+          "scene": 4,
+          "start_sec": 25,
+          "end_sec": 35
+        },
+        {
+          "scene": 5,
+          "start_sec": 35,
+          "end_sec": 42
+        }
+      ],
+      "ffmpeg_edit_plan": [
+        "Trim each generated scene clip to its timeline duration.",
+        "Scale and crop each clip to fill a 1080x1920 vertical frame; preserve the subject within the safe area.",
+        "Concatenate clips in scene order with clean cuts.",
+        "Place the voiceover at 0 seconds, align narration to scene changes, and mix background music quietly beneath speech if supplied.",
+        "Burn in concise captions synchronized to narration; keep text inside vertical-platform safe margins.",
+        "Export an H.264 MP4 with AAC audio; use the available source frame rate and a consistent audio sample rate."
+      ],
+      "asset_status": "No media assets were generated in this dry run; clip paths and executable FFmpeg commands require actual assets."
+    },
+    "growth_agent": {
+      "titles": [
+        "3 Study Habits to Make Your Time Count",
+        "Stop Rereading: Try These 3 Study Swaps",
+        "A Simple Study Reset for Busy Students",
+        "Study Smarter With These 3 Quick Habits",
+        "Make Your Next Study Session More Focused"
+      ],
+      "hook_variations": [
+        "Studying for hours? Try these three habits to make your time count.",
+        "Before you reread another page, try this three-step study reset.",
+        "Want a more focused study session? Start with these three swaps."
+      ],
+      "description": "Try a simple study reset: choose three tasks, practice recalling from memory, and review in short sessions across the week. What works varies by person—test the routine and adjust it to your workload.",
+      "hashtags": [
+        "#StudyTips",
+        "#StudyHabits",
+        "#StudentLife",
+        "#ActiveRecall",
+        "#StudySmarter"
+      ],
+      "ab_test_ideas": [
+        "Compare a time-focused opening with an anti-rereading opening.",
+        "Test numbered on-screen text against a quick before-and-after visual.",
+        "Compare a 35-second cut with the 42-second version while keeping the main advice unchanged."
+      ]
+    },
+    "upload_agent": {
+      "platform": "YouTube Shorts",
+      "file_path": null,
+      "metadata": {
+        "title": "3 Study Habits to Make Your Time Count",
+        "description": "Try a simple study reset: choose three tasks, practice recalling from memory, and review in short sessions across the week. What works varies by person—test the routine and adjust it to your workload.",
+        "hashtags": [
+          "#StudyTips",
+          "#StudyHabits",
+          "#StudentLife",
+          "#ActiveRecall",
+          "#StudySmarter"
+        ]
+      },
+      "schedule_time": null,
+      "status": "draft_payload_only",
+      "requires_human_approval": true,
+      "publish_action_taken": false
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "topic": "How to revise Biology NCERT faster",
+  "created_at": "2026-12-20T17:20:45.436550Z",
+  "mode": "prompt_collection",
+  "external_api_calls": false,
+  "published": false,
+  "execution_order": [
+    "master_manager",
+    "research_agent",
+    "trend_agent",
+    "story_agent",
+    "character_agent",
+    "image_agent",
+    "voice_agent",
+    "video_agent",
+    "editor_agent",
+    "growth_agent",
+    "upload_agent"
+  ],
+  "agents": [
+    {
+      "name": "master_manager",
+      "prompt_file": "master_manager.md",
+      "prompt": "# MASTER AI AGENT (Manager)\n\nRole: Tum is video pipeline ke manager ho.\n\nSub-agents list:\n1. Research Agent\n2. Trend Agent\n3. Story Agent\n4. Character Agent\n5. Image Agent\n6. Voice Agent\n7. Video Agent\n8. Editor Agent\n9. Growth Agent\n10. Upload Agent\n\nRules:\n- User ke topic ko samjho aur step-by-step order decide karo.\n- Har agent ko sirf uska kaam do aur short JSON output mango.\n- Final publish (Upload Agent) se pehle human approval zaroori rakho.",
+      "status": "prompt_loaded",
+      "output": null
+    },
+    {
+      "name": "research_agent",
+      "prompt_file": "research_agent.md",
+      "prompt": "# Research Agent\nRole: Given a topic, return concise facts, audience pain points, and key takeaways as JSON.",
+      "status": "prompt_loaded",
+      "output": null
+    },
+    {
+      "name": "trend_agent",
+      "prompt_file": "trend_agent.md",
+      "prompt": "# Trend Agent\nRole: Given research JSON, return 3 viral hooks, current angles, and format suggestions as JSON.",
+      "status": "prompt_loaded",
+      "output": null
+    },
+    {
+      "name": "story_agent",
+      "prompt_file": "story_agent.md",
+      "prompt": "# Story Agent\nRole: Given research + trend JSON, write a short scene-by-scene script (hook, scenes, CTA) with duration_sec as JSON.",
+      "status": "prompt_loaded",
+      "output": null
+    },
+    {
+      "name": "character_agent",
+      "prompt_file": "character_agent.md",
+      "prompt": "# Character Agent\nRole: Given story JSON, create a consistent character sheet (appearance, outfit, lighting, voice_style, seed_note) as JSON so image and video stay consistent.",
+      "status": "prompt_loaded",
+      "output": null
+    },
+    {
+      "name": "image_agent",
+      "prompt_file": "image_agent.md",
+      "prompt": "# Image Agent\nRole: Given story scenes + character_agent JSON, generate scene-by-scene image prompts and aspect ratio notes as JSON.",
+      "status": "prompt_loaded",
+      "output": null
+    },
+    {
+      "name": "voice_agent",
+      "prompt_file": "voice_agent.md",
+      "prompt": "# Voice Agent\nRole: Given story narration lines + tone, return voiceover scripts, pacing, and TTS settings as JSON.",
+      "status": "prompt_loaded",
+      "output": null
+    },
+    {
+      "name": "video_agent",
+      "prompt_file": "video_agent.md",
+      "prompt": "# Video Agent\nRole: Given image prompts + character lock + duration_sec, output motion/camera prompts and clip specs as JSON.",
+      "status": "prompt_loaded",
+      "output": null
+    },
+    {
+      "name": "editor_agent",
+      "prompt_file": "editor_agent.md",
+      "prompt": "# Editor Agent\nRole: Given video clip specs, voiceover timing, and captions, output an FFmpeg edit plan (trim, concat, audio sync, subtitles, aspect ratio) as JSON.",
+      "status": "prompt_loaded",
+      "output": null
+    },
+    {
+      "name": "growth_agent",
+      "prompt_file": "growth_agent.md",
+      "prompt": "# Growth Agent\nRole: Given story + final edit plan, return 5 titles, hook variations, description, hashtags, and A/B test ideas as JSON.",
+      "status": "prompt_loaded",
+      "output": null
+    },
+    {
+      "name": "upload_agent",
+      "prompt_file": "upload_agent.md",
+      "prompt": "# Upload Agent\nRole: Prepare a draft publishing payload (platform, file_path, metadata, schedule_time) and always set requires_human_approval: true before publishing.",
+      "status": "prompt_loaded",
+      "output": null,
+      "requires_human_approval": true
+    }
+  ]
+}
