@@ -1,57 +1,59 @@
 #!/usr/bin/env python3
-"""Generate a cat scene with Gemini and save it as ``cat_scene1.png``.
+"""Generate a cat scene with Pollinations and save it as ``cat_scene1.png``.
 
-Install dependencies with ``python -m pip install google-genai python-dotenv``.
-You can set ``GEMINI_API_KEY`` in the environment or put it in a local ``.env``
-file beside this script.
+Install Pillow with ``python -m pip install pillow``.
 """
 
-import os
 import sys
+from io import BytesIO
 from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote
+from urllib.request import urlopen
 
-from dotenv import load_dotenv
-from google import genai
-from google.genai import types
+from PIL import Image
 
 
 def main() -> int:
-    load_dotenv(Path(__file__).with_name(".env"))
-    api_key = os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        print("GEMINI_API_KEY is not set.", file=sys.stderr)
-        return 2
-
     prompt = (
-        "Create a single photorealistic image: a small fluffy orange tabby kitten "
-        "with bright green eyes sitting in a sunlit garden, surrounded by flowers. "
-        "Warm natural light, detailed fur, candid animal photography, no text."
+        "Create a high-quality, cinematic, ultra-detailed photorealistic portrait "
+        "of a small fluffy orange tabby kitten with vivid green eyes in a lush "
+        "garden during gentle rain. Show raindrops on its fur and wet leaves, "
+        "soft dramatic light, realistic fur, shallow depth of field, vertical "
+        "9:16 composition, no text."
     )
-
-    with genai.Client(
-        api_key=api_key,
-        http_options=types.HttpOptions(timeout=60_000),
-    ) as client:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash-image",
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_modalities=["TEXT", "IMAGE"],
-            ),
-        )
-
+    url = f"https://image.pollinations.ai/prompt/{quote(prompt, safe='')}?width=432&height=768"
     output_path = Path(__file__).with_name("cat_scene1.png")
-    for candidate in response.candidates or []:
-        if candidate.content is None:
-            continue
-        for part in candidate.content.parts or []:
-            if part.inline_data is not None and part.inline_data.data is not None:
-                output_path.write_bytes(part.inline_data.data)
-                print(f"Image saved to {output_path}")
-                return 0
 
-    print("Gemini did not return an image.", file=sys.stderr)
-    return 1
+    try:
+        with urlopen(url, timeout=60) as response:
+            if not response.headers.get_content_type().startswith("image/"):
+                print("Pollinations did not return an image.", file=sys.stderr)
+                return 1
+            image_data = response.read()
+    except HTTPError as exc:
+        print(f"Pollinations request failed: HTTP {exc.code} {exc.reason}", file=sys.stderr)
+        return 1
+    except (TimeoutError, URLError) as exc:
+        print(f"Could not fetch image from Pollinations: {exc}", file=sys.stderr)
+        return 1
+
+    if not image_data:
+        print("Pollinations returned an empty image.", file=sys.stderr)
+        return 1
+
+    try:
+        with Image.open(BytesIO(image_data)) as image:
+            image.convert("RGB").resize(
+                (1080, 1920),
+                Image.Resampling.LANCZOS,
+            ).save(output_path, format="PNG")
+    except OSError as exc:
+        print(f"Pollinations returned an invalid image: {exc}", file=sys.stderr)
+        return 1
+
+    print(f"Image saved to {output_path}")
+    return 0
 
 
 if __name__ == "__main__":
